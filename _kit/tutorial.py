@@ -80,7 +80,7 @@ y=picture(images[0],y)-18
 y=section(2,'Consulte e confira o resultado',y)
 y=para('Ao escolher o serviço, a prévia mostra os dados disponíveis e o que falta informar. Responda à pergunta sobre o contrato, se aparecer. Toque em <b>Consultar serviço</b> para copiar os códigos.',y)-9
 y=picture(images[1],y,300)-13
-y=para('Para calcular os tributos ou gerar a prévia, toque em <b>Continuar na consulta avançada</b>.',y,11,15,muted)
+y=para('Preencha o valor, o tomador e a contratação na própria prévia. Confira cada retenção e o líquido. Para gerar o PDF da nota, continue na consulta avançada.',y,11,15,muted)
 assert y>=52,y
 footer(2)
 

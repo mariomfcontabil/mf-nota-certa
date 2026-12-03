@@ -246,6 +246,9 @@ button[type=submit] { background:linear-gradient(105deg,#e5a537,#f2c76b); box-sh
 .nota-tela dd {white-space:pre-wrap;margin:0;overflow-wrap:anywhere}
 .nota-tela .nota-content {overflow-x:auto}
 .nota-tela td {background:white}
+#edicao-rapida,#retencoes-rapidas {background:var(--superficie-alt);color:var(--texto-1);padding:clamp(.5rem,2vw,1rem);margin:.85rem 0;border-radius:7px;min-width:0}
+#previa-rapida :is(#edicao-rapida,#retencoes-rapidas) :is(h2,h3,dt,dd,p,strong,td,th) {color:var(--texto-1);background:var(--superficie-alt)}
+#previa-rapida .table-scroll {max-width:100%;overflow-x:auto}
 #nota-impressao { display:none }
 #gerar-nota-pdf { background:var(--ouro-h); color:#211603 }
 #pdf-complementos > .grid { margin-top:.75rem }
@@ -516,7 +519,7 @@ button[type=submit] { background:linear-gradient(105deg,#e5a537,#f2c76b); box-sh
 <header class="nota-header"><img src="mf-ativo-1.webp" alt="MF Contábil"><div><h2 id="previa-rapida-titulo">Prévia da NFS-e</h2><p>Consulta simples · Sem valor fiscal</p></div></header>
 <p id="previa-rapida-aviso" role="status"></p><dl id="previa-rapida-dados"></dl>
 <div id="previa-rapida-pendencias"><h3>O que falta informar ou confirmar</h3><ul></ul></div>
-<button type="button" id="completar-previa">Completar na Consulta avançada</button>
+<div id="edicao-rapida"></div><p id="calculo-rapido-aviso" role="status"></p><div id="retencoes-rapidas"></div><button type="button" id="completar-previa">Completar na Consulta avançada</button>
 </article>
 <div id="consulta-avancada-campos" hidden>
 <h3 class="context-title">Dados para avaliar as retenções</h3>
@@ -656,7 +659,7 @@ button[type=submit] { background:linear-gradient(105deg,#e5a537,#f2c76b); box-sh
 <dl id="tributos"></dl>
 <section id="withholding-panel" aria-labelledby="withholding-title" hidden>
 <h3 id="withholding-title">Retenções da nota e líquido a receber</h3>
-<p id="withholding-input-needed">Informe o <a href="#valor-servico">valor bruto do serviço</a> e consulte novamente para calcular as retenções.</p>
+<p id="withholding-input-needed">Informe o <a href="#valor-servico">valor bruto do serviço</a> para calcular as retenções.</p>
 <div id="withholding-calculator" hidden>
 <p>O sistema aplica as regras identificadas para a nota. Preencha apenas as pendências indicadas. Se houver dedução ou outra base prevista, informe a base aplicável.</p>
 <div class="grid" id="withholding-questions">
@@ -733,8 +736,8 @@ button[type=submit] { background:linear-gradient(105deg,#e5a537,#f2c76b); box-sh
 <p>Use o MF Nota Certa para preparar e conferir os dados antes de emitir no portal autorizado.</p>
 <div class="actions ajuda-acoes">
 <a class="button-download" href="#consulta-nfse">Voltar à consulta</a>
-<a class="button-download" href="tutorial-mf-nota-certa.pdf?v=c7482eacb61a" download="tutorial-mf-nota-certa.pdf">Baixar tutorial em PDF</a>
-<a class="button-download" href="mf-nota-certa-kit-whatsapp.zip?v=041bee45ce1e" download>Baixar kit WhatsApp (ZIP)</a>
+<a class="button-download" href="tutorial-mf-nota-certa.pdf?v=000c7e0607b0" download="tutorial-mf-nota-certa.pdf">Baixar tutorial em PDF</a>
+<a class="button-download" href="mf-nota-certa-kit-whatsapp.zip?v=9a5d61dfdaaa" download>Baixar kit WhatsApp (ZIP)</a>
 <a class="button-download" href="arte-quadrada-whatsapp.png?v=0905ba9efa2b" download>Baixar arte quadrada (conversas)</a>
 <a class="button-download" href="arte-vertical-status.png?v=89543cc4e371" download>Baixar arte vertical (Status)</a>
 <button type="button" class="theme-button" id="copiar-whatsapp">Copiar mensagem do WhatsApp</button>
@@ -758,7 +761,7 @@ https://mariomfcontabil.github.io/mf-nota-certa/#ajuda
 <li><strong>Revise os tributos e o valor líquido.</strong> Preencha apenas as pendências indicadas na tabela. No Simples Nacional, informe o RBT12 para a estimativa do DAS. Se houver ISS retido, use o RBT12 de referência que a tela indicar. No IBS/CBS, siga as opções da competência exibida e confira o enquadramento do contrato.</li>
 <li><strong>Gere a prévia e emita a nota.</strong> Abra <b>Dados para a prévia em PDF</b> para completar a identificação das partes. Clique em <b>Gerar PDF da prévia</b>, escolha <b>Salvar como PDF</b> e use o arquivo para conferir o preenchimento. A emissão oficial é feita no portal autorizado.</li>
 </ol>
-<details><summary>Como visualizar a nota preenchida?</summary><p>Na Consulta simples, a prévia aparece ao escolher o serviço. Responda à pergunta sobre o contrato, quando aparecer, para atualizar a NBS. Confira os dados já disponíveis e o que falta informar. Use <b>Completar na Consulta avançada</b> para apurar os valores.</p><p>Escolha a atividade e selecione o serviço na lista. Na Consulta avançada, revise a descrição sugerida e informe os dados da operação. Toque em <b>Consultar preenchimento</b> e em <b>Ver a nota preenchida</b>. Complete os dados de identificação abaixo da prévia para vê-los na tela e no PDF.</p></details>
+<details><summary>Como visualizar a nota preenchida?</summary><p>Na Consulta simples, a prévia aparece ao escolher o serviço. Responda à pergunta sobre o contrato, quando aparecer, para atualizar a NBS. Confira os dados já disponíveis e o que falta informar. Preencha os dados da operação na própria prévia. Em <b>Retenções da nota e líquido a receber</b>, confira as alíquotas e responda às pendências para ver o líquido.</p><p>Escolha a atividade e selecione o serviço na lista. Na Consulta avançada, revise a descrição sugerida e informe os dados da operação. Toque em <b>Consultar preenchimento</b> e em <b>Ver a nota preenchida</b>. Complete os dados de identificação abaixo da prévia para vê-los na tela e no PDF.</p></details>
 <details><summary>Como a resposta sobre o contrato define a NBS?</summary><p>Escolha a atividade e o serviço. Se aparecer uma pergunta sobre o contrato, selecione o que foi executado e toque em <b>Consultar serviço</b> para ver a NBS.</p><h4>Outras instalações em obra</h4><img src="contrato-instalacao.jpg" alt="Pergunta sobre outras instalações em obra com uma resposta selecionada" style="width:100%;max-width:30rem;height:auto"><p>Cortina, persiana, toldo ou sinalização interna da edificação recebem a mesma NBS, <b>1.0106.90.00</b>.</p><h4>Vidraçaria</h4><img src="contrato-vidracaria.jpg" alt="Pergunta sobre vidraçaria com uma resposta selecionada" style="width:100%;max-width:30rem;height:auto"><p>Vidro, porta de vidro ou parte envidraçada corresponde a <b>1.0107.10.00</b>. Janela pré-fabricada completa com esquadria corresponde a <b>1.0107.50.00</b>.</p><h4>Acabamento em reforma</h4><img src="contrato-reforma.jpg" alt="Pergunta sobre acabamento em reforma com uma resposta selecionada" style="width:100%;max-width:30rem;height:auto"><p>Peças, madeira, carpete ou papel de parede correspondem a <b>1.0107.40.00</b>. Para pintura ou laqueação, use <b>1.0107.30.00</b>. Para piso de concreto moldado no local, use <b>1.0105.40.00</b>.</p><p>Se nenhuma opção descrever o contrato, escolha <b>Outro objeto ou ainda preciso conferir</b>. A NBS fica pendente até você identificar o serviço.</p></details>
 <details><summary>O serviço não aparece na busca ou na lista</summary><p>Tente uma palavra mais curta, como “limpeza” ou “mola”. Você também pode abrir <b>Matriz fiscal</b> e verificar as opções do CNAE. Se nenhuma corresponder, escolha <b>Outro serviço / preciso confirmar</b> e confira a classificação com a contabilidade antes de emitir.</p></details>
 <details><summary>Quero reaproveitar dados em próximas consultas</summary><p>Em <b>Minha empresa</b>, salve o regime e o município/UF do prestador. Em <b>Cadastro de ISS</b>, cadastre as alíquotas municipais por serviço. Para levar esse cadastro a outro computador, exporte o arquivo JSON e importe no novo navegador.</p></details>
@@ -1673,6 +1676,7 @@ function updateQuickPreview() {
   const outside = entry.code === '—';
   pending.hidden = outside;
   $('completar-previa').hidden = outside;
+  for (const id of ['edicao-rapida','retencoes-rapidas','calculo-rapido-aviso']) $(id).hidden = outside;
   $('previa-rapida-aviso').textContent = outside ? 'Este cenário está fora da emissão de NFS-e de serviços.' : '';
   if (outside) return;
   field('Código de tributação nacional',entry.code ? formatCode(entry.code) : '');
@@ -1686,7 +1690,7 @@ function updateQuickPreview() {
   ]) field(label,$(id).value.trim());
   const month = $('pdf-competencia').value;
   field('Competência',month ? month.slice(5)+'/'+month.slice(0,4) : '');
-  missing('Confira as retenções, as alíquotas e o valor líquido na Consulta avançada.');
+  pending.hidden = !list.children.length;
 }
 service.addEventListener('change',updateQuickPreview);
 scopeField.addEventListener('change',updateQuickPreview);
@@ -1757,6 +1761,8 @@ function switchConsultationMode(mode, focusService = false) {
   updateQuestions();
   updateAnnex();
   updateProgress();
+  placeQuickEditors();
+  refreshQuickAmounts();
   updateQuickPreview();
   if (focusService) {
     if (!activity.value || !service.value) (activity.value ? service : activity).focus();
@@ -3221,6 +3227,57 @@ for (const field of [activity,service]) {
     serviceSearchStatus.textContent = '';
   });
 }
+</script>
+<script>
+const quickControls = ['descricao-avancada','empresa-perfil','pdf-complementos','consulta-avancada-campos','withholding-panel'].map(id => {
+  const element = $(id);
+  const anchor = document.createComment(id);
+  element.before(anchor);
+  return {element,anchor};
+});
+function placeQuickEditors() {
+  const quick = isQuickConsultation();
+  for (const {element,anchor} of quickControls) {
+    if (quick) $(element === withholdingPanel ? 'retencoes-rapidas' : 'edicao-rapida').append(element);
+    else anchor.after(element);
+    if (['descricao-avancada','empresa-perfil','consulta-avancada-campos'].includes(element.id)) element.hidden = false;
+  }
+  $('pdf-complementos').querySelector('summary').textContent = quick ? 'Identificação do tomador, documentos e competência' : 'Dados para a prévia em PDF';
+}
+let quickTaxContext = '';
+let quickCalculation = '';
+function refreshQuickAmounts() {
+  if (!isQuickConsultation()) { quickTaxContext = ''; quickCalculation = ''; return; }
+  const entry = selected();
+  const contract = $('contratacao').value;
+  const required = ['regime','tomador','contratacao','prestador','local'];
+  const complete = required.every(id => $(id).value.trim()) &&
+    ['prestador','local'].every(id => cityPattern.test($(id).value.trim()));
+  const conflict = entry.code === '070201' && contract !== 'Execução por administração' ||
+    entry.code === '070202' && !['Empreitada total','Empreitada parcial ou subempreitada'].includes(contract);
+  const eligible = /^\d{6}$/.test(entry.code) && complete && !conflict;
+  const context = JSON.stringify([activity.value,service.value,scopeField.value,...required.map(id => $(id).value),$('anexo').value,$('cprb').value]);
+  const calculation = JSON.stringify([context,eligible,...['valor-servico','rbt12','fator-r','escopo-simples'].map(id => $(id).value.trim())]);
+  if (quickCalculation === calculation) return;
+  quickCalculation = calculation;
+  const changed = context === quickTaxContext;
+  quickTaxContext = context;
+  $('calculo-rapido-aviso').textContent = eligible ? '' : !complete ? 'Para calcular as retenções, complete o regime, o tipo de tomador, a contratação e os municípios com UF.' :
+    conflict ? 'Confira a forma de contratação correspondente ao serviço selecionado.' : 'Identifique o código do serviço para apurar as retenções.';
+  renderWithholdings(entry,eligible,changed ? 'quick-input' : '');
+}
+placeQuickEditors();
+for (const event of ['change','input']) form.addEventListener(event,e => {
+  if (!isQuickConsultation() || e.target.closest('#withholding-panel')) return;
+  if (e.target === service || e.target === scopeField || e.target === activity || e.target.closest('#edicao-rapida')) {
+    updateQuickPreview();
+    if (!e.target.closest('#pdf-complementos,#empresa-perfil,#descricao-avancada')) refreshQuickAmounts();
+  }
+});
+form.addEventListener('focusout',e => {
+  if (isQuickConsultation() && e.target.closest('#edicao-rapida')) updateQuickPreview();
+});
+form.addEventListener('reset',() => { quickTaxContext = ''; quickCalculation = ''; });
 </script>
 </body>
 </html>
