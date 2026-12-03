@@ -27,11 +27,11 @@ def center(y,s,size,color,bold=False):
 d.text((343,62),'MF Nota Certa',fill='#F8D991',font=font(79,True),anchor='lt')
 d.text((348,151),'Guia de preenchimento da NFS-e',fill='#F9EFE1',font=font(34),anchor='lt')
 d.rounded_rectangle((94,226,986,321),radius=25,fill='#292015',outline='#946E38',width=2)
-center(237,'Consulta simples',33,'#F9D48B',True)
-center(271,'Busque pelo nome do serviço',44,'#FFF3DC',True)
-center(335,'Consulta avançada',27,'#F9D48B',True)
-center(372,'Simples Nacional e Altamira/PA já preenchidos',35,'#FFF3DC',True)
-center(414,'A cidade da execução pode ser alterada.',30,'#F9EFE1')
+center(237,'Perguntas sobre o contrato',33,'#F9D48B',True)
+center(271,'Veja os códigos de IBS/CBS na prévia',42,'#FFF3DC',True)
+center(335,'Busque o serviço pelo nome.',27,'#F9D48B',True)
+center(372,'Responda às perguntas sobre o contrato',35,'#FFF3DC',True)
+center(414,'e confira os códigos na prévia da nota.',30,'#F9EFE1')
 
 def draw_qr(url, cx, label):
     card_y, card_side = 460, 425
