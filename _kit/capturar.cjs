@@ -105,6 +105,33 @@ async function capture() {
       await el('#consulta-submit').click();
       assert.equal(await page.getByRole('button',{name:'Copiar NBS',exact:true}).count(),0);
     }
+    await el('#importar-ctribmun summary').first().click();
+    await el('#alt-mes').fill('2026-12');
+    await el('#alt-csv').setInputFiles({name:'teste.csv',mimeType:'text/csv',buffer:Buffer.from('07.02.02.000|Obras|\r\n07.02.02.007|Especialização de teste|987\r\n07.05.01.000|Reforma|')});
+    await el('#alt-ler').click();
+    await el('#alt-review').waitFor();
+    await el('#alt-confirmo').check();
+    await el('#alt-aplicar').click();
+    await page.reload();
+    const imported = await page.evaluate(() => {
+      $('pdf-competencia').value='2026-12';
+      const entry=code=>Object.values(matrix).flat().find(row=>row.code===code);
+      const found=municipalField(entry('070202')).code;
+      const none=municipalField(entry('070501')).none;
+      const absent=municipalField(entry('071002')).text;
+      $('pdf-competencia').value='2027-01';
+      const other=municipalField(entry('070202')).code;
+      const ambiguous=altResult(readAltList('07.02.02.001|A|\n07.02.02.002|B|')['070202']);
+      let rejected=false;
+      try {readAltList('07.02.02.000|Obras|\nlinha truncada');} catch {rejected=true;}
+      return {found,none,absent,other,ambiguous,rejected};
+    });
+    assert.equal(imported.found,'007');
+    assert.equal(imported.none,true);
+    assert.match(imported.absent,/ausente/);
+    assert.equal(imported.other,undefined);
+    assert.ok(!imported.ambiguous.code && imported.ambiguous.options.some(([code])=>code==='002'));
+    assert.ok(imported.rejected);
     for (const width of [320,390,768,1280]) {
       await page.setViewportSize({width,height:800});
       const help = await page.evaluate(() => {

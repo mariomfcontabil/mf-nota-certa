@@ -704,6 +704,15 @@ button[type=submit] { background:linear-gradient(105deg,#e5a537,#f2c76b); box-sh
 <section class="card" id="cadastro-iss" aria-labelledby="iss-registry-title">
 <h2 id="iss-registry-title">Cadastro de alíquotas de ISS</h2>
 <p>Salve a alíquota municipal por código nacional do serviço. O cadastro fica neste navegador. As retenções do Simples Nacional continuam seguindo a regra do anexo e do RBT12 quando aplicável.</p>
+<details id="importar-ctribmun"><summary>Importar tabela oficial de serviços de Altamira/PA (cTribMun)</summary>
+<p>Use a lista simples ou completa em CSV do Painel Municipal de produção. Informe a competência para a qual a Prefeitura confirmou a vigência da lista. A importação vale neste navegador.</p>
+<label for="alt-mes">Competência da tabela</label><input type="month" id="alt-mes">
+<label for="alt-csv">CSV oficial de Altamira/PA</label><input type="file" id="alt-csv" accept=".csv,text/csv">
+<button type="button" id="alt-ler">Conferir arquivo</button>
+<p id="alt-status" role="status"></p><details id="alt-review" hidden><summary>Conferir códigos por serviço</summary><ul></ul></details>
+<label><input type="checkbox" id="alt-confirmo"> Confirmo que a lista é integral, de Altamira/PA e vigente na competência informada.</label>
+<button type="button" id="alt-aplicar" disabled>Aplicar tabela nesta competência</button>
+</details>
 <form id="iss-registration" novalidate>
 <div class="grid">
 <div><label for="iss-city">Município/UF competente</label><input id="iss-city" placeholder="Ex. Santarém/PA" aria-describedby="iss-city-help"><small id="iss-city-help">Informe onde o ISS é devido para o serviço.</small></div>
@@ -736,8 +745,8 @@ button[type=submit] { background:linear-gradient(105deg,#e5a537,#f2c76b); box-sh
 <p>Use o MF Nota Certa para preparar e conferir os dados antes de emitir no portal autorizado.</p>
 <div class="actions ajuda-acoes">
 <a class="button-download" href="#consulta-nfse">Voltar à consulta</a>
-<a class="button-download" href="tutorial-mf-nota-certa.pdf?v=2dff14fb85a4" download="tutorial-mf-nota-certa.pdf">Baixar tutorial em PDF</a>
-<a class="button-download" href="mf-nota-certa-kit-whatsapp.zip?v=ebe2e18402f7" download>Baixar kit WhatsApp (ZIP)</a>
+<a class="button-download" href="tutorial-mf-nota-certa.pdf?v=495774097c60" download="tutorial-mf-nota-certa.pdf">Baixar tutorial em PDF</a>
+<a class="button-download" href="mf-nota-certa-kit-whatsapp.zip?v=9d61832f8e52" download>Baixar kit WhatsApp (ZIP)</a>
 <a class="button-download" href="arte-quadrada-whatsapp.png?v=0905ba9efa2b" download>Baixar arte quadrada (conversas)</a>
 <a class="button-download" href="arte-vertical-status.png?v=89543cc4e371" download>Baixar arte vertical (Status)</a>
 <button type="button" class="theme-button" id="copiar-whatsapp">Copiar mensagem do WhatsApp</button>
@@ -761,6 +770,7 @@ https://mariomfcontabil.github.io/mf-nota-certa/#ajuda
 <li><strong>Revise os tributos e o valor líquido.</strong> Preencha apenas as pendências indicadas na tabela. No Simples Nacional, informe o RBT12 para a estimativa do DAS. Se houver ISS retido, use o RBT12 de referência que a tela indicar. No IBS/CBS, siga as opções da competência exibida e confira o enquadramento do contrato.</li>
 <li><strong>Gere a prévia e emita a nota.</strong> Abra <b>Dados para a prévia em PDF</b> para completar a identificação das partes. Clique em <b>Gerar PDF da prévia</b>, escolha <b>Salvar como PDF</b> e use o arquivo para conferir o preenchimento. A emissão oficial é feita no portal autorizado.</li>
 </ol>
+<details><summary>Como importar a tabela municipal de Altamira?</summary><p>Abra Cadastro de ISS, escolha Importar tabela oficial de serviços de Altamira/PA e informe o mês de vigência. Confira o arquivo e aplique a lista. Na prévia, informe a mesma competência. O sistema preserva os zeros dos códigos municipais. Quando só existe a linha nacional com final 000 na lista integral, a prévia mostra “Não se aplica”. Serviços ausentes continuam a confirmar.</p></details>
 <details><summary>Como visualizar a nota preenchida?</summary><p>Na Consulta simples, a prévia aparece ao escolher o serviço. Responda à pergunta sobre o contrato, quando aparecer, para atualizar a NBS. Confira os dados já disponíveis e o que falta informar. Preencha os dados da operação na própria prévia. Em <b>Retenções da nota e líquido a receber</b>, confira as alíquotas e responda às pendências para ver o líquido.</p><p>Escolha a atividade e selecione o serviço na lista. Na Consulta avançada, revise a descrição sugerida e informe os dados da operação. Toque em <b>Consultar preenchimento</b> e em <b>Ver a nota preenchida</b>. Complete os dados de identificação abaixo da prévia para vê-los na tela e no PDF.</p></details>
 <details><summary>Como a resposta sobre o contrato define a NBS?</summary><p>Escolha a atividade e o serviço. Se aparecer uma pergunta sobre o contrato, selecione o que foi executado e toque em <b>Consultar serviço</b> para ver a NBS.</p><h4>Outras instalações em obra</h4><img src="contrato-instalacao.jpg" alt="Pergunta sobre outras instalações em obra com uma resposta selecionada" style="width:100%;max-width:30rem;height:auto"><p>Cortina, persiana, toldo ou sinalização interna da edificação recebem a mesma NBS, <b>1.0106.90.00</b>.</p><h4>Vidraçaria</h4><img src="contrato-vidracaria.jpg" alt="Pergunta sobre vidraçaria com uma resposta selecionada" style="width:100%;max-width:30rem;height:auto"><p>Vidro, porta de vidro ou parte envidraçada corresponde a <b>1.0107.10.00</b>. Janela pré-fabricada completa com esquadria corresponde a <b>1.0107.50.00</b>.</p><h4>Acabamento em reforma</h4><img src="contrato-reforma.jpg" alt="Pergunta sobre acabamento em reforma com uma resposta selecionada" style="width:100%;max-width:30rem;height:auto"><p>Peças, madeira, carpete ou papel de parede correspondem a <b>1.0107.40.00</b>. Para pintura ou laqueação, use <b>1.0107.30.00</b>. Para piso de concreto moldado no local, use <b>1.0105.40.00</b>.</p><p>Se nenhuma opção descrever o contrato, escolha <b>Outro objeto ou ainda preciso conferir</b>. A NBS fica pendente até você identificar o serviço.</p></details>
 <details><summary>O serviço não aparece na busca ou na lista</summary><p>Tente uma palavra mais curta, como “limpeza” ou “mola”. Você também pode abrir <b>Matriz fiscal</b> e verificar as opções do CNAE. Se nenhuma corresponder, escolha <b>Outro serviço / preciso confirmar</b> e confira a classificação com a contabilidade antes de emitir.</p></details>
@@ -2245,6 +2255,101 @@ const altamiraServiceList = {
   '1701':['17.01','Assessoria ou consultoria e análise de informações']
 };
 const localCodeHelp = 'Use o código complementar indicado pelo emissor para esta operação, se exigido. O subitem da lei municipal é uma referência separada.';
+const altStorage = 'mf-altamira-ctribmun-v1:';
+const altCodes = [...new Set(Object.values(matrix).flat().map(e => e.code).filter(c => /^\d{6}$/.test(c)))].sort();
+let altSelection = null;
+let altDraft;
+let altRead = 0;
+function readAltList(text) {
+  const grouped = {};
+  for (const [i,line] of text.replace(/^\uFEFF/,'').split(/\r\n|\n|\r/).entries()) {
+    if (!line.trim()) continue;
+    const cells = line.split('|');
+    const key = cells[0].trim();
+    if (i === 0 && /^c[oó]digo (completo|do servi[çc]o)$/i.test(key)) continue;
+    const match = /^(\d{2})\.(\d{2})\.(\d{2})\.(\d{3})$/.exec(key);
+    if (!match || cells.length < 2 || !cells[1].trim()) throw Error('Confira o código completo e a descrição na linha '+(i+1)+'. Use o CSV original separado por |.');
+    const code = match.slice(1,4).join('');
+    if (!altCodes.includes(code)) continue;
+    const options = grouped[code] ||= {};
+    const suffix = match[4], description = cells[1].trim();
+    if (options[suffix] && options[suffix] !== description) throw Error('Descrições conflitantes para '+key+'. Confira o arquivo original.');
+    options[suffix] = description;
+  }
+  if (!Object.keys(grouped).length) throw Error('Nenhum código nacional da matriz foi encontrado.');
+  return grouped;
+}
+function altResult(rows) {
+  if (!rows) return {text:'A confirmar — serviço ausente na tabela desta competência.'};
+  const codes = Object.keys(rows).filter(c=>c!=='000').sort();
+  if (!codes.length && rows['000']) return {text:'Não se aplica',none:true};
+  if (codes.length===1) return {code:codes[0],text:codes[0]+' · '+rows[codes[0]]};
+  return {text:'Confirme o desdobramento correspondente ao contrato.',options:codes.map(code=>[code,rows[code]])};
+}
+function municipalField(entry) {
+  if (!localService(entry)) return {text:localCodeHelp};
+  const month = $('pdf-competencia').value;
+  if (!month) return {text:'Informe a competência da nota para consultar a tabela de Altamira/PA.'};
+  try {
+    const raw = localStorage.getItem(altStorage+month);
+    if (raw) {
+      const field = altResult(JSON.parse(raw).codes[entry.code]);
+      if (field.options) {
+        field.key = [month,activity.value,service.value,scopeField.value,entry.code,JSON.stringify(field.options)].join('|');
+        const chosen = altSelection?.key === field.key && field.options.find(([code])=>code===altSelection.code);
+        if (chosen) return {...field,code:chosen[0],text:chosen.join(' · ')};
+      }
+      return field;
+    }
+  } catch {}
+  return {text:'A confirmar — importe a tabela oficial de Altamira/PA para '+month.slice(5)+'/'+month.slice(0,4)+'.'};
+}
+function clearAltDraft() {
+  altRead++;
+  altDraft = null;
+  $('alt-confirmo').checked = false;
+  $('alt-aplicar').disabled = true;
+  $('alt-review').hidden = true;
+  $('alt-status').textContent = '';
+}
+for (const id of ['alt-mes','alt-csv']) $(id).addEventListener('change',clearAltDraft);
+$('alt-ler').onclick = async () => {
+  clearAltDraft();
+  const read = altRead, month = $('alt-mes').value, file = $('alt-csv').files[0];
+  try {
+    if (!month || !file) throw Error('Escolha a competência e o arquivo CSV.');
+    const bytes = await file.arrayBuffer();
+    if (read!==altRead) return;
+    let text;
+    try {text=new TextDecoder('utf-8',{fatal:true}).decode(bytes);} catch {text=new TextDecoder('windows-1252').decode(bytes);}
+    const codes = readAltList(text);
+    const list = $('alt-review').querySelector('ul');
+    list.replaceChildren();
+    for (const code of altCodes) {
+      const li=document.createElement('li');
+      const field=altResult(codes[code]);
+      li.textContent=formatCode(code)+' — '+(field.options ? field.options.map(option=>option.join(' · ')).join(' / ') : field.text);
+      list.append(li);
+    }
+    $('alt-review').hidden=false;
+    const replace=localStorage.getItem(altStorage+month);
+    $('alt-status').textContent=Object.keys(codes).length+' de '+altCodes.length+' códigos nacionais localizados.'+(replace?' Ao aplicar, esta lista substituirá a tabela dessa competência.':'');
+    altDraft={month,codes};
+  } catch(error) {if(read===altRead) $('alt-status').textContent=error.message;}
+};
+$('alt-confirmo').onchange=()=>{ $('alt-aplicar').disabled=!altDraft || !$('alt-confirmo').checked; };
+$('alt-aplicar').onclick=()=>{
+  if (!altDraft || !$('alt-confirmo').checked) return;
+  try {localStorage.setItem(altStorage+altDraft.month,JSON.stringify(altDraft));}
+  catch { $('alt-status').textContent='Não foi possível salvar a tabela neste navegador.';return; }
+  altSelection = null;
+  const month=altDraft.month;
+  clearAltDraft();
+  $('alt-status').textContent='Tabela de Altamira aplicada à competência '+month.slice(5)+'/'+month.slice(0,4)+'.';
+  updateQuickPreview();
+  refreshInvoiceChecklist();
+};
+
 function localService(entry) {
   return ['altamira/pa','altamira-pa'].includes(cityKey(issMunicipality(entry))) ?
     altamiraServiceList[entry.code.slice(0,4)] : undefined;
@@ -2261,7 +2366,23 @@ function showLocalService(container,entry) {
     link.rel = 'noopener';
     container.lastElementChild.append(' · ',link);
   }
-  addField(container,'Código municipal do emissor (cTribMun)',localCodeHelp);
+  const field = municipalField(entry);
+  addField(container,'Código municipal do emissor (cTribMun)',field.text);
+  const cell = container.lastElementChild;
+  cell.dataset.municipalField = 'true';
+  if (field.options) {
+    const select = document.createElement('select');
+    select.setAttribute('aria-label','Desdobramento municipal previsto no contrato');
+    select.add(new Option('Selecione o desdobramento municipal',''));
+    field.options.forEach(([code,name])=>select.add(new Option(code+' · '+name,code)));
+    select.value = field.code || '';
+    select.onchange = () => {
+      altSelection = {key:field.key,code:select.value};
+      updateQuickPreview();
+      refreshInvoiceChecklist();
+    };
+    cell.append(select);
+  }
 }
 
 function municipalIssRate(entry) {
@@ -2884,7 +3005,7 @@ function pdfReadPairs(target,source) {
   for (const item of from.children) {
     if (!['DT','DD'].includes(item.tagName)) continue;
     const node = document.createElement(item.localName);
-    node.textContent = item.textContent;
+    node.textContent = item.dataset.municipalField ? municipalField(selected()).text : item.textContent;
     to.append(node);
   }
 }
@@ -3089,7 +3210,15 @@ function refreshInvoiceChecklist() {
     codeReady ? 'Copiar leva os seis dígitos.' : 'Confira o serviço e a forma de contratação.',codeReady ? 'Preencher' : 'Confirmar',entry.code);
   const localItem = codeReady && localService(entry);
   if (localItem) addChecklistField('Subitem da lista municipal de Altamira/PA',localItem[0],localItem[1],'Referência');
-  addChecklistField('Código municipal do emissor (cTribMun)','',localCodeHelp);
+  const municipal = codeReady ? municipalField(entry) : {text:'Confirme o código nacional e a contratação.'};
+  const displayed = summary.querySelector('[data-municipal-field]');
+  if (displayed) {
+    // Reconstrói a classificação ao mudar a competência sem apagar os ajustes de retenção.
+    const buffer = document.createElement('dl');
+    showLocalService(buffer,entry);
+    displayed.replaceChildren(...buffer.lastElementChild.childNodes);
+  }
+  addChecklistField('Código municipal do emissor (cTribMun)',municipal.code || '',municipal.text,municipal.none ? 'Não se aplica' : municipal.code ? 'Preencher' : 'Confirmar');
   addChecklistField('NBS',codeReady && !entry.review ? entry.nbs : '',entry.review ? entry.note : codeReady ? entry.nbsName : 'Confira o código nacional antes de usar a NBS.');
   addChecklistField('Descrição do serviço',$('servico').value.trim());
   const gross = displayMoney($('valor-servico').value);
