@@ -76,6 +76,8 @@ async function capture() {
       assert.equal(await el('#nbs-scope').getAttribute('aria-invalid'),'true');
       for (const [index,code] of codes.entries()) {
         await el('#nbs-scope').selectOption(String(index));
+        assert.ok(await el('#previa-rapida').isVisible());
+        assert.ok((await el('#previa-rapida-dados').innerText()).includes(code));
         await el('#consulta-submit').click();
         assert.ok((await el('#resultado-simples-dados dd').allTextContents()).some(value => value.startsWith(code)));
         if (index === example) await el('#nbs-scope-box').screenshot({path:path.join(dest,'contrato-'+slug+'.jpg'),quality:96});

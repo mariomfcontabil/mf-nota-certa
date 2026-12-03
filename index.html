@@ -512,6 +512,12 @@ button[type=submit] { background:linear-gradient(105deg,#e5a537,#f2c76b); box-sh
 <small id="servico-ajuda">Descreva o que foi feito. Um CNAE pode abranger serviços diferentes.</small><small class="error" id="servico-erro"></small>
 </div>
 </div>
+<article id="previa-rapida" class="nota-tela" hidden aria-labelledby="previa-rapida-titulo">
+<header class="nota-header"><img src="mf-ativo-1.webp" alt="MF Contábil"><div><h2 id="previa-rapida-titulo">Prévia da NFS-e</h2><p>Consulta simples · Sem valor fiscal</p></div></header>
+<p id="previa-rapida-aviso" role="status"></p><dl id="previa-rapida-dados"></dl>
+<div id="previa-rapida-pendencias"><h3>O que falta informar ou confirmar</h3><ul></ul></div>
+<button type="button" id="completar-previa">Completar na Consulta avançada</button>
+</article>
 <div id="consulta-avancada-campos" hidden>
 <h3 class="context-title">Dados para avaliar as retenções</h3>
 <div class="grid">
@@ -727,8 +733,8 @@ button[type=submit] { background:linear-gradient(105deg,#e5a537,#f2c76b); box-sh
 <p>Use o MF Nota Certa para preparar e conferir os dados antes de emitir no portal autorizado.</p>
 <div class="actions ajuda-acoes">
 <a class="button-download" href="#consulta-nfse">Voltar à consulta</a>
-<a class="button-download" href="tutorial-mf-nota-certa.pdf?v=19db7942cbfb" download="tutorial-mf-nota-certa.pdf">Baixar tutorial em PDF</a>
-<a class="button-download" href="mf-nota-certa-kit-whatsapp.zip?v=22ee10a1508e" download>Baixar kit WhatsApp (ZIP)</a>
+<a class="button-download" href="tutorial-mf-nota-certa.pdf?v=c7482eacb61a" download="tutorial-mf-nota-certa.pdf">Baixar tutorial em PDF</a>
+<a class="button-download" href="mf-nota-certa-kit-whatsapp.zip?v=041bee45ce1e" download>Baixar kit WhatsApp (ZIP)</a>
 <a class="button-download" href="arte-quadrada-whatsapp.png?v=0905ba9efa2b" download>Baixar arte quadrada (conversas)</a>
 <a class="button-download" href="arte-vertical-status.png?v=89543cc4e371" download>Baixar arte vertical (Status)</a>
 <button type="button" class="theme-button" id="copiar-whatsapp">Copiar mensagem do WhatsApp</button>
@@ -752,7 +758,7 @@ https://mariomfcontabil.github.io/mf-nota-certa/#ajuda
 <li><strong>Revise os tributos e o valor líquido.</strong> Preencha apenas as pendências indicadas na tabela. No Simples Nacional, informe o RBT12 para a estimativa do DAS. Se houver ISS retido, use o RBT12 de referência que a tela indicar. No IBS/CBS, siga as opções da competência exibida e confira o enquadramento do contrato.</li>
 <li><strong>Gere a prévia e emita a nota.</strong> Abra <b>Dados para a prévia em PDF</b> para completar a identificação das partes. Clique em <b>Gerar PDF da prévia</b>, escolha <b>Salvar como PDF</b> e use o arquivo para conferir o preenchimento. A emissão oficial é feita no portal autorizado.</li>
 </ol>
-<details><summary>Como visualizar a nota preenchida?</summary><p>Escolha a atividade e selecione o serviço na lista. Na Consulta avançada, revise a descrição sugerida e informe os dados da operação. Toque em <b>Consultar preenchimento</b> e em <b>Ver a nota preenchida</b>. Complete os dados de identificação abaixo da prévia para vê-los na tela e no PDF.</p></details>
+<details><summary>Como visualizar a nota preenchida?</summary><p>Na Consulta simples, a prévia aparece ao escolher o serviço. Responda à pergunta sobre o contrato, quando aparecer, para atualizar a NBS. Confira os dados já disponíveis e o que falta informar. Use <b>Completar na Consulta avançada</b> para apurar os valores.</p><p>Escolha a atividade e selecione o serviço na lista. Na Consulta avançada, revise a descrição sugerida e informe os dados da operação. Toque em <b>Consultar preenchimento</b> e em <b>Ver a nota preenchida</b>. Complete os dados de identificação abaixo da prévia para vê-los na tela e no PDF.</p></details>
 <details><summary>Como a resposta sobre o contrato define a NBS?</summary><p>Escolha a atividade e o serviço. Se aparecer uma pergunta sobre o contrato, selecione o que foi executado e toque em <b>Consultar serviço</b> para ver a NBS.</p><h4>Outras instalações em obra</h4><img src="contrato-instalacao.jpg" alt="Pergunta sobre outras instalações em obra com uma resposta selecionada" style="width:100%;max-width:30rem;height:auto"><p>Cortina, persiana, toldo ou sinalização interna da edificação recebem a mesma NBS, <b>1.0106.90.00</b>.</p><h4>Vidraçaria</h4><img src="contrato-vidracaria.jpg" alt="Pergunta sobre vidraçaria com uma resposta selecionada" style="width:100%;max-width:30rem;height:auto"><p>Vidro, porta de vidro ou parte envidraçada corresponde a <b>1.0107.10.00</b>. Janela pré-fabricada completa com esquadria corresponde a <b>1.0107.50.00</b>.</p><h4>Acabamento em reforma</h4><img src="contrato-reforma.jpg" alt="Pergunta sobre acabamento em reforma com uma resposta selecionada" style="width:100%;max-width:30rem;height:auto"><p>Peças, madeira, carpete ou papel de parede correspondem a <b>1.0107.40.00</b>. Para pintura ou laqueação, use <b>1.0107.30.00</b>. Para piso de concreto moldado no local, use <b>1.0105.40.00</b>.</p><p>Se nenhuma opção descrever o contrato, escolha <b>Outro objeto ou ainda preciso conferir</b>. A NBS fica pendente até você identificar o serviço.</p></details>
 <details><summary>O serviço não aparece na busca ou na lista</summary><p>Tente uma palavra mais curta, como “limpeza” ou “mola”. Você também pode abrir <b>Matriz fiscal</b> e verificar as opções do CNAE. Se nenhuma corresponder, escolha <b>Outro serviço / preciso confirmar</b> e confira a classificação com a contabilidade antes de emitir.</p></details>
 <details><summary>Quero reaproveitar dados em próximas consultas</summary><p>Em <b>Minha empresa</b>, salve o regime e o município/UF do prestador. Em <b>Cadastro de ISS</b>, cadastre as alíquotas municipais por serviço. Para levar esse cadastro a outro computador, exporte o arquivo JSON e importe no novo navegador.</p></details>
@@ -1434,6 +1440,7 @@ function selected() {
 const isSimples = () => ['Simples Nacional','MEI'].includes($('regime').value);
 
 function populateServices() {
+  $('previa-rapida').hidden = true;
   if ($('servico').value === $('servico').dataset.suggestion) $('servico').value = '';
   const variants = matrix[activity.value];
   service.replaceChildren(new Option(variants ? 'Selecione o serviço' : 'Escolha primeiro o CNAE',''));
@@ -1645,6 +1652,46 @@ function consultationFields() {
   return isQuickConsultation() ? fields.filter(field => field === activity || field === service || field === scopeField) : fields;
 }
 
+function updateQuickPreview() {
+  const paper = $('previa-rapida');
+  paper.hidden = !isQuickConsultation() || !activity.value || !service.value;
+  if (paper.hidden) return;
+  const entry = selected();
+  const data = $('previa-rapida-dados');
+  const pending = $('previa-rapida-pendencias');
+  const list = pending.querySelector('ul');
+  data.replaceChildren();
+  list.replaceChildren();
+  const missing = message => {
+    const item = document.createElement('li');
+    item.textContent = message;
+    list.append(item);
+  };
+  const field = (label,value) => value ? addField(data,label,value) : missing(label);
+  addField(data,'Atividade (CNAE)',activity.selectedOptions[0].text);
+  addField(data,'Serviço selecionado',entry.name);
+  const outside = entry.code === '—';
+  pending.hidden = outside;
+  $('completar-previa').hidden = outside;
+  $('previa-rapida-aviso').textContent = outside ? 'Este cenário está fora da emissão de NFS-e de serviços.' : '';
+  if (outside) return;
+  field('Código de tributação nacional',entry.code ? formatCode(entry.code) : '');
+  if (entry.nbs && !entry.review) addField(data,'NBS',entry.nbs + ' · ' + entry.nbsName);
+  else missing(entry.scopeQuestion && !scopeField.value ? 'NBS — responda acima: ' + entry.scopeQuestion : 'NBS — confira o objeto do contrato.');
+  for (const [label,id] of [
+    ['Descrição para a nota','servico'],['Prestador','empresa-nome'],['CPF/CNPJ do prestador','pdf-prestador-id'],
+    ['Regime tributário','regime'],['Município do prestador','prestador'],['Município da execução','local'],
+    ['Nome do tomador','pdf-tomador'],['CPF/CNPJ do tomador','pdf-tomador-id'],['Tipo de tomador','tomador'],
+    ['Forma de contratação','contratacao'],['Valor bruto do serviço','valor-servico']
+  ]) field(label,$(id).value.trim());
+  const month = $('pdf-competencia').value;
+  field('Competência',month ? month.slice(5)+'/'+month.slice(0,4) : '');
+  missing('Confira as retenções, as alíquotas e o valor líquido na Consulta avançada.');
+}
+service.addEventListener('change',updateQuickPreview);
+scopeField.addEventListener('change',updateQuickPreview);
+$('completar-previa').addEventListener('click',() => switchConsultationMode('advanced',true));
+
 function renderQuickConsultation() {
   const entry = selected();
   const list = $('resultado-simples-dados');
@@ -1710,6 +1757,7 @@ function switchConsultationMode(mode, focusService = false) {
   updateQuestions();
   updateAnnex();
   updateProgress();
+  updateQuickPreview();
   if (focusService) {
     if (!activity.value || !service.value) (activity.value ? service : activity).focus();
     else $('servico').focus();
