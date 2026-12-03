@@ -736,8 +736,8 @@ button[type=submit] { background:linear-gradient(105deg,#e5a537,#f2c76b); box-sh
 <p>Use o MF Nota Certa para preparar e conferir os dados antes de emitir no portal autorizado.</p>
 <div class="actions ajuda-acoes">
 <a class="button-download" href="#consulta-nfse">Voltar à consulta</a>
-<a class="button-download" href="tutorial-mf-nota-certa.pdf?v=5b9ea2ecbeb6" download="tutorial-mf-nota-certa.pdf">Baixar tutorial em PDF</a>
-<a class="button-download" href="mf-nota-certa-kit-whatsapp.zip?v=e5c4088eba89" download>Baixar kit WhatsApp (ZIP)</a>
+<a class="button-download" href="tutorial-mf-nota-certa.pdf?v=2dff14fb85a4" download="tutorial-mf-nota-certa.pdf">Baixar tutorial em PDF</a>
+<a class="button-download" href="mf-nota-certa-kit-whatsapp.zip?v=ebe2e18402f7" download>Baixar kit WhatsApp (ZIP)</a>
 <a class="button-download" href="arte-quadrada-whatsapp.png?v=0905ba9efa2b" download>Baixar arte quadrada (conversas)</a>
 <a class="button-download" href="arte-vertical-status.png?v=89543cc4e371" download>Baixar arte vertical (Status)</a>
 <button type="button" class="theme-button" id="copiar-whatsapp">Copiar mensagem do WhatsApp</button>
@@ -1588,7 +1588,7 @@ function renderFiscal() {
   renderWithholdings(entry, hasCode && !conflict);
   if (hasCode && !conflict) {
     const [ir, contributions] = federalResult(entry, person, publicBody);
-    addField(summary,'Código municipal','Use o código correspondente no emissor do município, quando exigido.');
+    showLocalService(summary,entry);
     addField(taxes,'ISS e ISS retido',issResult(entry, person));
     addField(taxes,'INSS retido',inssResult(entry, contract, person));
     addField(taxes,'IRRF',ir);
@@ -1693,7 +1693,9 @@ function updateQuickPreview() {
   }
   addField(data,'Código de tributação nacional (cTribNac)',entry.code ? entry.code + ' · ' + formatCode(entry.code) : 'A confirmar pelo serviço');
   addField(data,'Subitem da lista de serviços',entry.code ? formatCode(entry.code).slice(0,5) : 'A confirmar pelo serviço');
-  addField(data,'Código municipal (cTribMun)','Consulte o código no emissor do município, quando exigido.');
+  showLocalService(data,entry);
+  if (entry.note) addField(data,'Condições do serviço',entry.note);
+  if ($('regime').value === 'Simples Nacional') addField(data,'Anexo do Simples', $('anexo').value || 'A confirmar');
   if (entry.nbs && !entry.review) addField(data,'NBS',entry.nbs + ' · ' + entry.nbsName);
   else { addField(data,'NBS','A confirmar pelo objeto do contrato'); missing(entry.scopeQuestion && !scopeField.value ? 'NBS — responda acima: ' + entry.scopeQuestion : 'NBS — confira o objeto do contrato.'); }
   for (const [label,id] of [
@@ -2218,11 +2220,48 @@ const ask = (name,hint) => ({name,status:'pending',hint});
 
 const altamiraIssRates = {
   '0305':5, '0701':5, '0702':5, '0704':5, '0705':5, '0706':5,
-  '0709':5, '0710':5, '0713':5, '0719':5, '1104':5, '1401':5, '1701':5
+  '0709':5, '0710':5, '0713':5, '0719':5, '1104':5, '1401':5, '1414':5, '1701':5
 };
 
 function issMunicipality(entry) {
   return $(issAtSite.has(entry.code.slice(0,4)) ? 'local' : 'prestador').value.trim();
+}
+
+// Lista do art. 71, § 5º, da Lei municipal 3.189/2013, com a Lei 3.364/2021.
+const altamiraServiceList = {
+  '0305':['3.04','Cessão de andaimes e outras estruturas temporárias'],
+  '0701':['7.01','Serviços de engenharia e profissões afins'],
+  '0702':['7.02','Execução de obras por administração, empreitada ou subempreitada'],
+  '0704':['7.04','Demolição'],
+  '0705':['7.05','Reparação, conservação e reforma de edificações e outras obras'],
+  '0706':['7.06','Colocação de revestimentos, vidros e itens afins com material do tomador'],
+  '0709':['7.09','Coleta e destinação de resíduos e serviços afins'],
+  '0710':['7.10','Limpeza, manutenção e conservação de imóveis e áreas públicas'],
+  '0713':['7.13','Controle de pragas, desinfecção e higienização'],
+  '0719':['7.17','Acompanhamento e fiscalização da execução de obras'],
+  '1104':['11.04','Armazenamento e movimentação de bens'],
+  '1401':['14.01','Manutenção, conservação e reparo de equipamentos'],
+  '1414':['14.14','Guincho intramunicipal, guindaste e içamento'],
+  '1701':['17.01','Assessoria ou consultoria e análise de informações']
+};
+const localCodeHelp = 'Use o código complementar indicado pelo emissor para esta operação, se exigido. O subitem da lei municipal é uma referência separada.';
+function localService(entry) {
+  return ['altamira/pa','altamira-pa'].includes(cityKey(issMunicipality(entry))) ?
+    altamiraServiceList[entry.code.slice(0,4)] : undefined;
+}
+function showLocalService(container,entry) {
+  const local = localService(entry);
+  addField(container,'Município de incidência do ISS',issMunicipality(entry) || 'A confirmar');
+  if (local) {
+    addField(container,'Subitem da lista municipal de Altamira/PA',local.join(' · '));
+    const link = document.createElement('a');
+    link.href = local[0] === '14.14' ? 'https://altamira.pa.gov.br/wp-content/uploads/2021/12/Lei-n.3.364.-e-Anexo-XVpdf.pdf#page=8' : 'https://altamira.pa.gov.br/wp-content/uploads/2021/03/Lei-n%C2%BA-3.189-NOVO-C%C3%93DIGO-TRIBUT%C3%81RIO-DO-MUNIC%C3%8DPIO-DE-ALTAMIRA-PA.pdf#page=22';
+    link.textContent = local[0] === '14.14' ? 'Lei municipal 3.364/2021, art. 5º' : 'Lei municipal 3.189/2013, art. 71';
+    link.target = '_blank';
+    link.rel = 'noopener';
+    container.lastElementChild.append(' · ',link);
+  }
+  addField(container,'Código municipal do emissor (cTribMun)',localCodeHelp);
 }
 
 function municipalIssRate(entry) {
@@ -3048,7 +3087,9 @@ function refreshInvoiceChecklist() {
   const codeReady = /^\d{2}\.\d{2}\.\d{2}/.test(fiscalPair('dados','Código de tributação nacional'));
   addChecklistField('Código de tributação nacional',codeReady ? formatCode(entry.code) : '',
     codeReady ? 'Copiar leva os seis dígitos.' : 'Confira o serviço e a forma de contratação.',codeReady ? 'Preencher' : 'Confirmar',entry.code);
-  addChecklistField('Código municipal','','Confira o código correspondente no emissor, quando exigido.');
+  const localItem = codeReady && localService(entry);
+  if (localItem) addChecklistField('Subitem da lista municipal de Altamira/PA',localItem[0],localItem[1],'Referência');
+  addChecklistField('Código municipal do emissor (cTribMun)','',localCodeHelp);
   addChecklistField('NBS',codeReady && !entry.review ? entry.nbs : '',entry.review ? entry.note : codeReady ? entry.nbsName : 'Confira o código nacional antes de usar a NBS.');
   addChecklistField('Descrição do serviço',$('servico').value.trim());
   const gross = displayMoney($('valor-servico').value);
