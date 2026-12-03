@@ -639,8 +639,9 @@ button[type=submit] { background:linear-gradient(105deg,#e5a537,#f2c76b); box-sh
 <h3 id="rtc-title">IBS e CBS · competência de 2026</h3>
 <p id="rtc-message"></p>
 <div id="rtc-choice" hidden>
-<label for="rtc-operation">Classificação da operação conforme o contrato</label><select id="rtc-operation"></select>
-<small>Selecione apenas um tratamento cujos requisitos estejam atendidos. Confira a operação no emissor se nenhuma opção corresponder.</small>
+<div id="rtc-place-box" hidden><label for="rtc-place" id="rtc-place-question"></label><select id="rtc-place"></select></div>
+<div id="rtc-treatment-box" hidden><label for="rtc-treatment">Qual situação está comprovada para o serviço contratado?</label><select id="rtc-treatment"></select></div>
+<p id="rtc-answer-status" role="status"></p>
 </div>
 <dl id="rtc-fields"></dl>
 <div id="rtc-base-box" hidden>
@@ -745,8 +746,8 @@ button[type=submit] { background:linear-gradient(105deg,#e5a537,#f2c76b); box-sh
 <p>Use o MF Nota Certa para preparar e conferir os dados antes de emitir no portal autorizado.</p>
 <div class="actions ajuda-acoes">
 <a class="button-download" href="#consulta-nfse">Voltar à consulta</a>
-<a class="button-download" href="tutorial-mf-nota-certa.pdf?v=a168fb34bc1e" download="tutorial-mf-nota-certa.pdf">Baixar tutorial em PDF</a>
-<a class="button-download" href="mf-nota-certa-kit-whatsapp.zip?v=7466c1038b2d" download>Baixar kit WhatsApp (ZIP)</a>
+<a class="button-download" href="tutorial-mf-nota-certa.pdf?v=9e3cfe8120d9" download="tutorial-mf-nota-certa.pdf">Baixar tutorial em PDF</a>
+<a class="button-download" href="mf-nota-certa-kit-whatsapp.zip?v=15f398d49508" download>Baixar kit WhatsApp (ZIP)</a>
 <a class="button-download" href="arte-quadrada-whatsapp.png?v=0905ba9efa2b" download>Baixar arte quadrada (conversas)</a>
 <a class="button-download" href="arte-vertical-status.png?v=89543cc4e371" download>Baixar arte vertical (Status)</a>
 <button type="button" class="theme-button" id="copiar-whatsapp">Copiar mensagem do WhatsApp</button>
@@ -771,6 +772,7 @@ https://mariomfcontabil.github.io/mf-nota-certa/#ajuda
 <li><strong>Gere a prévia e emita a nota.</strong> Abra <b>Dados para a prévia em PDF</b> para completar a identificação das partes. Clique em <b>Gerar PDF da prévia</b>, escolha <b>Salvar como PDF</b> e use o arquivo para conferir o preenchimento. A emissão oficial é feita no portal autorizado.</li>
 </ol>
 <details><summary>Como importar a tabela municipal de Altamira?</summary><p>Abra Cadastro de ISS, escolha Importar tabela oficial de serviços de Altamira/PA e informe o mês de vigência. Confira o arquivo e aplique a lista. Na prévia, informe a mesma competência. O sistema preserva os zeros dos códigos municipais. Quando só existe a linha nacional com final 000 na lista integral, a prévia mostra “Não se aplica”. Serviços ausentes continuam a confirmar.</p></details>
+<details><summary>Como definir o indicador de operação e a classificação de IBS/CBS?</summary><p>Na seção IBS e CBS, responda às perguntas sobre o local, o tipo de imóvel ou a situação comprovada no contrato, quando aparecerem. Confira os códigos em Campos fiscais da NFS-e. Se precisar verificar uma condição, escolha “Outra situação ou ainda preciso confirmar”.</p></details>
 <details><summary>Como visualizar a nota preenchida?</summary><p>Na Consulta simples, a prévia aparece ao escolher o serviço. Responda à pergunta sobre o contrato, quando aparecer, para atualizar a NBS. Confira os dados já disponíveis e o que falta informar. Preencha os dados da operação na própria prévia. Em <b>Retenções da nota e líquido a receber</b>, confira as alíquotas e responda às pendências para ver o líquido.</p><p>Escolha a atividade e selecione o serviço na lista. Na Consulta avançada, revise a descrição sugerida e informe os dados da operação. Toque em <b>Consultar preenchimento</b> e em <b>Ver a nota preenchida</b>. Complete os dados de identificação abaixo da prévia para vê-los na tela e no PDF.</p></details>
 <details><summary>Como a resposta sobre o contrato define a NBS?</summary><p>Escolha a atividade e o serviço. Se aparecer uma pergunta sobre o contrato, selecione o que foi executado e toque em <b>Consultar serviço</b> para ver a NBS.</p><h4>Outras instalações em obra</h4><img src="contrato-instalacao.jpg" alt="Pergunta sobre outras instalações em obra com uma resposta selecionada" style="width:100%;max-width:30rem;height:auto"><p>Cortina, persiana, toldo ou sinalização interna da edificação recebem a mesma NBS, <b>1.0106.90.00</b>.</p><h4>Vidraçaria</h4><img src="contrato-vidracaria.jpg" alt="Pergunta sobre vidraçaria com uma resposta selecionada" style="width:100%;max-width:30rem;height:auto"><p>Vidro, porta de vidro ou parte envidraçada corresponde a <b>1.0107.10.00</b>. Janela pré-fabricada completa com esquadria corresponde a <b>1.0107.50.00</b>.</p><h4>Acabamento em reforma</h4><img src="contrato-reforma.jpg" alt="Pergunta sobre acabamento em reforma com uma resposta selecionada" style="width:100%;max-width:30rem;height:auto"><p>Peças, madeira, carpete ou papel de parede correspondem a <b>1.0107.40.00</b>. Para pintura ou laqueação, use <b>1.0107.30.00</b>. Para piso de concreto moldado no local, use <b>1.0105.40.00</b>.</p><p>Se nenhuma opção descrever o contrato, escolha <b>Outro objeto ou ainda preciso conferir</b>. A NBS fica pendente até você identificar o serviço.</p></details>
 <details><summary>O serviço não aparece na busca ou na lista</summary><p>Tente uma palavra mais curta, como “limpeza” ou “mola”. Você também pode abrir <b>Matriz fiscal</b> e verificar as opções do CNAE. Se nenhuma corresponder, escolha <b>Outro serviço / preciso confirmar</b> e confira a classificação com a contabilidade antes de emitir.</p></details>
@@ -1690,14 +1692,14 @@ function updateQuickPreview() {
   $('previa-rapida-aviso').textContent = outside ? 'Este cenário está fora da emissão de NFS-e de serviços.' : '';
   $('quadro-rapido').hidden = outside;
   if (outside) return;
-  const rtcKey = JSON.stringify([activity.value,service.value,entry.code,entry.nbs,$('regime').value,$('pdf-competencia').value]);
+  const rtcKey = JSON.stringify([activity.value,service.value,entry.code,entry.nbs,$('regime').value,$('pdf-competencia').value,$('contratacao').value]);
   if ($('classificacao-rapida').dataset.key !== rtcKey) {
     $('classificacao-rapida').dataset.key = rtcKey;
     renderRtc(entry);
     const period = $('pdf-competencia').value;
     if (period && !period.startsWith('2026-')) {
       $('rtc-choice').hidden = true;
-      rtcOptions.value = '';
+      rtcResolved = null;
       updateRtcCalculation();
       $('rtc-message').textContent = 'Confira os códigos IBS/CBS conforme as regras da competência informada. A tabela disponível cobre 2026.';
     }
@@ -2810,12 +2812,14 @@ const rtcRates = {
   '200052': [0.07,0.63,'Redução de 30% para profissão intelectual que cumpra os requisitos do art. 127']
 };
 const rtcSection = $('rtc-panel');
-const rtcOptions = $('rtc-operation');
+let rtcResolved = null;
+let rtcContext = '';
+let rtcPool = [];
 const rtcBase = $('rtc-base');
 let rtcCandidates = [];
 
 function updateRtcCalculation() {
-  const value = rtcOptions.value === '' ? undefined : rtcCandidates[Number(rtcOptions.value)];
+  const value = rtcResolved;
   const fields = $('rtc-fields');
   const values = $('rtc-values');
   fields.replaceChildren();
@@ -2828,6 +2832,7 @@ function updateRtcCalculation() {
   addField(fields,'Classificação tributária (cClassTrib)',classification + (description ? ' · ' + description : ''));
   addField(fields,'Indicador da operação (cIndOp)',indicator);
   addField(fields,'Local de incidência',place);
+  if (isSimples()) return;
   const rates = rtcRates[classification];
   if (!rates) {
     addField(fields,'Alíquotas','Confirme as reduções, o diferimento e as condições do tratamento específico no emissor.');
@@ -2843,13 +2848,20 @@ function updateRtcCalculation() {
 }
 
 function renderRtc(entry) {
-  rtcOptions.replaceChildren(new Option('Selecione o enquadramento da operação',''));
+  rtcResolved = null;
+  rtcPool = [];
+  const context = JSON.stringify([activity.value,service.value,entry.nbs,$('regime').value,$('pdf-competencia').value,$('contratacao').value]);
+  if (context !== rtcContext) {
+    $('rtc-place').value = '';
+    $('rtc-treatment').value = '';
+    rtcBase.value = '';
+    rtcContext = context;
+  }
   $('rtc-fields').replaceChildren();
   $('rtc-values').replaceChildren();
   $('rtc-base-box').hidden = true;
   $('rtc-amounts').hidden = true;
   $('rtc-choice').hidden = true;
-  rtcBase.value = '';
   rtcBase.removeAttribute('aria-invalid');
   $('rtc-base-erro').textContent = '';
   rtcCandidates = [];
@@ -2863,30 +2875,63 @@ function renderRtc(entry) {
   }
   const key = entry.code.slice(0,2) + '.' + entry.code.slice(2,4) + '|' + entry.nbs;
   rtcCandidates = rtcCorrelations[key] || [];
-  if (isSimples()) {
-    message.textContent = 'Na competência de 2026, as alíquotas de transição não se aplicam a operações de optantes pelo Simples Nacional, incluindo o MEI. Consulte as regras de 2027 para competências posteriores.';
-    if (rtcCandidates.length) {
-      addField($('rtc-fields'),'Referência técnica do serviço',[...new Set(rtcCandidates.map(x => x[1]))].join(' · ') + ' no Anexo VIII. Sem sugestão de destaque para esta nota do Simples em 2026.');
-    }
+  if ($('pdf-competencia').value && !$('pdf-competencia').value.startsWith('2026-')) {
+    message.textContent = 'Confira a tabela de IBS/CBS da competência informada.';
     return;
   }
-  if (!['Lucro Real','Lucro Presumido'].includes($('regime').value)) {
-    message.textContent = 'Confirme se o prestador está no regime regular de IBS/CBS para usar as alíquotas de 2026.';
+  if (!isSimples() && !['Lucro Real','Lucro Presumido'].includes($('regime').value)) {
+    message.textContent = 'Confirme o regime do prestador.';
     return;
   }
   if (!rtcCandidates.length) {
-    message.textContent = 'O Anexo VIII não traz um par para este item e esta NBS. Consulte o emissor ou a Calculadora de Tributos antes de preencher os códigos de IBS e CBS.';
+    message.textContent = 'Sem correlação na tabela do sistema para este serviço e NBS. Confira o enquadramento no emissor.';
     return;
   }
-  message.textContent = 'Referência para operação interna onerosa na competência de 2026. Use o enquadramento correspondente ao contrato. O recolhimento em 2026 pode ser dispensado quando cumpridas as obrigações acessórias.';
+  message.textContent = isSimples() ? 'Referência da operação para 2026, sem sugestão de destaque de IBS/CBS para o Simples ou MEI.' :
+    'Classificação da operação interna onerosa conforme o contrato e a tabela de 2026.';
   $('rtc-choice').hidden = false;
-  rtcCandidates.forEach(([indicator,code,place,description],index) => {
-    rtcOptions.add(new Option(code + ' · ' + (description || rtcRates[code]?.[2] || 'Tratamento específico') + ' · ' + indicator + ' (' + place + ')',String(index)));
-  });
-  if (rtcCandidates.length === 1 && rtcCandidates[0][1] === '000001') rtcOptions.value = '0';
-  updateRtcCalculation();
+  resolveContract();
 }
-rtcOptions.addEventListener('change',updateRtcCalculation);
+const treatmentLabels = {
+  '000001':'Prestação comum, sem tratamento específico',
+  '200038':'Fornecimento enquadrado no Anexo IX como insumo agropecuário ou aquícola',
+  '200045':'Serviço abrangido por projeto de reabilitação urbana aprovado nos termos dos arts. 158 a 163 da LC 214',
+  '200046':'Operação enquadrada no regime específico de bens imóveis da LC 214',
+  '200052':'Prestação de profissão intelectual com os requisitos do art. 127 da LC 214 atendidos'
+};
+const indicatorLabels = {
+  '020201':'Imóvel comum', '020202':'Bem imóvel de características especiais (BICE)',
+  '050101':'No estabelecimento do prestador', '050102':'Em outro local'
+};
+function contractAnswer(id,values,labels,required) {
+  const select = $(id);
+  const previous = select.value;
+  $(id+'-box').hidden = !required;
+  select.replaceChildren(new Option('Selecione a resposta',''));
+  if (!required) return values[0];
+  for (const value of values) select.add(new Option(labels[value],value));
+  select.add(new Option('Outra situação ou ainda preciso confirmar','unknown'));
+  select.value = values.includes(previous) || previous === 'unknown' ? previous : '';
+  return values.includes(select.value) ? select.value : '';
+}
+function resolveContract() {
+  const places = [...new Set(rtcCandidates.map(row=>row[0]))];
+  $('rtc-place-question').textContent = places.includes('020202') ? 'Em que tipo de imóvel o serviço foi executado?' : 'Onde o serviço foi prestado fisicamente?';
+  const place = contractAnswer('rtc-place',places,indicatorLabels,places.length>1);
+  const matching = rtcCandidates.filter(row=>!place || row[0]===place);
+  const treatments = [...new Set(matching.map(row=>row[1]))];
+  const askTreatment = treatments.length>1 || treatments[0]!=='000001';
+  const treatment = contractAnswer('rtc-treatment',treatments,treatmentLabels,askTreatment);
+  rtcPool = matching.filter(row=>!treatment || row[1]===treatment);
+  rtcResolved = place && treatment ? rtcPool[0] : null;
+  $('rtc-answer-status').textContent = rtcResolved ? '' : 'Confira a informação pendente no contrato para concluir a classificação.';
+  updateRtcCalculation();
+  if (isQuickConsultation() && !$('previa-rapida').hidden) renderModelFields($('campos-fiscais-rapidos'),selected());
+  if (!result.hidden) refreshInvoiceChecklist();
+}
+$('rtc-place').addEventListener('change',resolveContract);
+$('rtc-treatment').addEventListener('change',resolveContract);
+form.addEventListener('reset',()=>{rtcContext='';rtcResolved=null;});
 rtcBase.addEventListener('input',updateRtcCalculation);
 rtcBase.addEventListener('blur',() => {
   const base = currencyNumber(rtcBase.value);
@@ -3020,16 +3065,18 @@ function renderModelFields(target,entry) {
   const current = !period || period.startsWith('2026-');
   const candidates = code && entry.nbs && !entry.review ?
     rtcCorrelations[formatCode(code).slice(0,5)+'|'+entry.nbs] || [] : [];
-  const operation = current && !$('rtc-choice').hidden && rtcOptions.value !== '' ?
-    candidates[Number(rtcOptions.value)] : null;
+  const active = current && !$('rtc-choice').hidden;
   function operationField(index) {
     if (!current) return 'Conferir a tabela da competência informada.';
-    if (operation) return operation[index]+' · '+operation[index === 0 ? 2 : 3];
     if (!candidates.length) return entry.nbs ? 'Sem correlação na tabela do sistema para este serviço e NBS.' : 'Identifique a NBS do serviço.';
-    const codes = [...new Set(candidates.map(row=>row[index]))].join(', ');
-    if (isSimples()) return codes+' · Referência da tabela de 2026 para o serviço. Conferir a aplicação ao regime.';
-    if (!$('rtc-choice').hidden) return codes+' · '+(new Set(candidates.map(row=>row[index])).size===1 ? 'Referência comum aos enquadramentos.':'Selecione o enquadramento da operação.');
-    return 'Confirme o regime tributário da operação.';
+    if (!active) return 'Confirme o regime tributário da operação.';
+    const question = index===0 ? 'rtc-place' : 'rtc-treatment';
+    if (!$(question+'-box').hidden && (!$(question).value || $(question).value==='unknown'))
+      return 'A confirmar — '+$(question).labels[0].textContent;
+    const row = rtcResolved || rtcPool[0];
+    if (!row) return 'A confirmar pelo contrato.';
+    return row[index]+' · '+(index===0 ? row[2] : row[3] || treatmentLabels[row[1]])+
+      (isSimples() ? ' · Referência para 2026, sem destaque.' : '');
   }
   addField(target,'Indicador de operação (cIndOp)',operationField(0));
   addField(target,'Item da lista de serviço do município',local ? local.join(' · ') : 'Conferir a lista de '+(issMunicipality(entry) || 'seu município')+'.');

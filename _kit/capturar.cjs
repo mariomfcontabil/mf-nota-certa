@@ -136,6 +136,46 @@ async function capture() {
     assert.equal(imported.other,undefined);
     assert.ok(!imported.ambiguous.code && imported.ambiguous.options.some(([code])=>code==='002'));
     assert.ok(imported.rejected);
+    const rtcChecks = await page.evaluate(() => {
+      let checked = 0;
+      $('pdf-competencia').value='2026-12';
+      for (const [cnae,entries] of Object.entries(matrix)) for (const [index,entry] of entries.entries()) {
+        if (entry.scopeQuestion || entry.code==='—') continue;
+        chooseConsultationService(cnae,index);
+        for (const [indicator,classification] of rtcCandidates) {
+          if (!$('rtc-place-box').hidden) {
+            $('rtc-place').value=indicator;
+            $('rtc-place').dispatchEvent(new Event('change'));
+          }
+          if (!$('rtc-treatment-box').hidden) {
+            $('rtc-treatment').value=classification;
+            $('rtc-treatment').dispatchEvent(new Event('change'));
+          }
+          if (rtcResolved?.[0]!==indicator || rtcResolved?.[1]!==classification) throw Error(entry.name);
+          const model=$('campos-fiscais-rapidos').textContent;
+          if (!model.includes(indicator)||!model.includes(classification)) throw Error('Prévia simples');
+          checked++;
+        }
+      }
+      chooseConsultationService('8121-4/00',0);
+      $('rtc-treatment').value='unknown';
+      $('rtc-treatment').dispatchEvent(new Event('change'));
+      if (rtcResolved || !$('campos-fiscais-rapidos').textContent.includes('A confirmar')) throw Error('Contrato pendente');
+      $('rtc-treatment').value='000001';
+      $('rtc-treatment').dispatchEvent(new Event('change'));
+      switchConsultationMode('advanced');
+      $('regime').value='Lucro Presumido';
+      $('contratacao').value='Serviço contratado por resultado';
+      $('tomador').value='Pessoa jurídica privada';
+      form.requestSubmit();
+      $('rtc-treatment').value='200045';
+      $('rtc-treatment').dispatchEvent(new Event('change'));
+      if (!prepareInvoicePreview() || !$('print-classificacao').textContent.includes('200045') ||
+          !$('print-classificacao').textContent.includes('020201')) throw Error('Códigos na impressão');
+      return checked;
+    });
+    assert.ok(rtcChecks>0);
+    console.log(rtcChecks+' combinações de contrato conferidas.');
     for (const width of [320,390,768,1280]) {
       await page.setViewportSize({width,height:800});
       const help = await page.evaluate(() => {
