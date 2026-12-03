@@ -517,9 +517,9 @@ button[type=submit] { background:linear-gradient(105deg,#e5a537,#f2c76b); box-sh
 </div>
 <article id="previa-rapida" class="nota-tela" hidden aria-labelledby="previa-rapida-titulo">
 <header class="nota-header"><img src="mf-ativo-1.webp" alt="MF Contábil"><div><h2 id="previa-rapida-titulo">Prévia da NFS-e</h2><p>Consulta simples · Sem valor fiscal</p></div></header>
-<p id="previa-rapida-aviso" role="status"></p><dl id="previa-rapida-dados"></dl>
+<p id="previa-rapida-aviso" role="status"></p><h3>Códigos e dados da nota</h3><dl id="previa-rapida-dados"></dl>
 <div id="previa-rapida-pendencias"><h3>O que falta informar ou confirmar</h3><ul></ul></div>
-<div id="edicao-rapida"></div><p id="calculo-rapido-aviso" role="status"></p><div id="retencoes-rapidas"></div><button type="button" id="completar-previa">Completar na Consulta avançada</button>
+<div id="classificacao-rapida"></div><div id="edicao-rapida"></div><p id="calculo-rapido-aviso" role="status"></p><div id="retencoes-rapidas"></div><button type="button" id="completar-previa">Completar na Consulta avançada</button>
 </article>
 <div id="consulta-avancada-campos" hidden>
 <h3 class="context-title">Dados para avaliar as retenções</h3>
@@ -736,8 +736,8 @@ button[type=submit] { background:linear-gradient(105deg,#e5a537,#f2c76b); box-sh
 <p>Use o MF Nota Certa para preparar e conferir os dados antes de emitir no portal autorizado.</p>
 <div class="actions ajuda-acoes">
 <a class="button-download" href="#consulta-nfse">Voltar à consulta</a>
-<a class="button-download" href="tutorial-mf-nota-certa.pdf?v=000c7e0607b0" download="tutorial-mf-nota-certa.pdf">Baixar tutorial em PDF</a>
-<a class="button-download" href="mf-nota-certa-kit-whatsapp.zip?v=9a5d61dfdaaa" download>Baixar kit WhatsApp (ZIP)</a>
+<a class="button-download" href="tutorial-mf-nota-certa.pdf?v=5b9ea2ecbeb6" download="tutorial-mf-nota-certa.pdf">Baixar tutorial em PDF</a>
+<a class="button-download" href="mf-nota-certa-kit-whatsapp.zip?v=e5c4088eba89" download>Baixar kit WhatsApp (ZIP)</a>
 <a class="button-download" href="arte-quadrada-whatsapp.png?v=0905ba9efa2b" download>Baixar arte quadrada (conversas)</a>
 <a class="button-download" href="arte-vertical-status.png?v=89543cc4e371" download>Baixar arte vertical (Status)</a>
 <button type="button" class="theme-button" id="copiar-whatsapp">Copiar mensagem do WhatsApp</button>
@@ -1676,12 +1676,26 @@ function updateQuickPreview() {
   const outside = entry.code === '—';
   pending.hidden = outside;
   $('completar-previa').hidden = outside;
-  for (const id of ['edicao-rapida','retencoes-rapidas','calculo-rapido-aviso']) $(id).hidden = outside;
+  for (const id of ['edicao-rapida','retencoes-rapidas','calculo-rapido-aviso','classificacao-rapida']) $(id).hidden = outside;
   $('previa-rapida-aviso').textContent = outside ? 'Este cenário está fora da emissão de NFS-e de serviços.' : '';
   if (outside) return;
-  field('Código de tributação nacional',entry.code ? formatCode(entry.code) : '');
+  const rtcKey = JSON.stringify([activity.value,service.value,entry.code,entry.nbs,$('regime').value,$('pdf-competencia').value]);
+  if ($('classificacao-rapida').dataset.key !== rtcKey) {
+    $('classificacao-rapida').dataset.key = rtcKey;
+    renderRtc(entry);
+    const period = $('pdf-competencia').value;
+    if (period && !period.startsWith('2026-')) {
+      $('rtc-choice').hidden = true;
+      rtcOptions.value = '';
+      updateRtcCalculation();
+      $('rtc-message').textContent = 'Confira os códigos IBS/CBS conforme as regras da competência informada. A tabela disponível cobre 2026.';
+    }
+  }
+  addField(data,'Código de tributação nacional (cTribNac)',entry.code ? entry.code + ' · ' + formatCode(entry.code) : 'A confirmar pelo serviço');
+  addField(data,'Subitem da lista de serviços',entry.code ? formatCode(entry.code).slice(0,5) : 'A confirmar pelo serviço');
+  addField(data,'Código municipal (cTribMun)','Consulte o código no emissor do município, quando exigido.');
   if (entry.nbs && !entry.review) addField(data,'NBS',entry.nbs + ' · ' + entry.nbsName);
-  else missing(entry.scopeQuestion && !scopeField.value ? 'NBS — responda acima: ' + entry.scopeQuestion : 'NBS — confira o objeto do contrato.');
+  else { addField(data,'NBS','A confirmar pelo objeto do contrato'); missing(entry.scopeQuestion && !scopeField.value ? 'NBS — responda acima: ' + entry.scopeQuestion : 'NBS — confira o objeto do contrato.'); }
   for (const [label,id] of [
     ['Descrição para a nota','servico'],['Prestador','empresa-nome'],['CPF/CNPJ do prestador','pdf-prestador-id'],
     ['Regime tributário','regime'],['Município do prestador','prestador'],['Município da execução','local'],
@@ -3229,7 +3243,7 @@ for (const field of [activity,service]) {
 }
 </script>
 <script>
-const quickControls = ['descricao-avancada','empresa-perfil','pdf-complementos','consulta-avancada-campos','withholding-panel'].map(id => {
+const quickControls = ['descricao-avancada','empresa-perfil','pdf-complementos','consulta-avancada-campos','withholding-panel','rtc-panel'].map(id => {
   const element = $(id);
   const anchor = document.createComment(id);
   element.before(anchor);
@@ -3237,8 +3251,9 @@ const quickControls = ['descricao-avancada','empresa-perfil','pdf-complementos',
 });
 function placeQuickEditors() {
   const quick = isQuickConsultation();
+  delete $('classificacao-rapida').dataset.key;
   for (const {element,anchor} of quickControls) {
-    if (quick) $(element === withholdingPanel ? 'retencoes-rapidas' : 'edicao-rapida').append(element);
+    if (quick) $(element === withholdingPanel ? 'retencoes-rapidas' : element.id === 'rtc-panel' ? 'classificacao-rapida' : 'edicao-rapida').append(element);
     else anchor.after(element);
     if (['descricao-avancada','empresa-perfil','consulta-avancada-campos'].includes(element.id)) element.hidden = false;
   }
