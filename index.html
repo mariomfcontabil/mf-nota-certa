@@ -517,7 +517,7 @@ button[type=submit] { background:linear-gradient(105deg,#e5a537,#f2c76b); box-sh
 </div>
 <article id="previa-rapida" class="nota-tela" hidden aria-labelledby="previa-rapida-titulo">
 <header class="nota-header"><img src="mf-ativo-1.webp" alt="MF Contábil"><div><h2 id="previa-rapida-titulo">Prévia da NFS-e</h2><p>Consulta simples · Sem valor fiscal</p></div></header>
-<p id="previa-rapida-aviso" role="status"></p><h3>Códigos e dados da nota</h3><dl id="previa-rapida-dados"></dl>
+<p id="previa-rapida-aviso" role="status"></p><section id="quadro-rapido"><h3>Campos fiscais da NFS-e</h3><dl id="campos-fiscais-rapidos"></dl></section><h3>Dados do serviço e da operação</h3><dl id="previa-rapida-dados"></dl>
 <div id="previa-rapida-pendencias"><h3>O que falta informar ou confirmar</h3><ul></ul></div>
 <div id="classificacao-rapida"></div><div id="edicao-rapida"></div><p id="calculo-rapido-aviso" role="status"></p><div id="retencoes-rapidas"></div><button type="button" id="completar-previa">Completar na Consulta avançada</button>
 </article>
@@ -745,8 +745,8 @@ button[type=submit] { background:linear-gradient(105deg,#e5a537,#f2c76b); box-sh
 <p>Use o MF Nota Certa para preparar e conferir os dados antes de emitir no portal autorizado.</p>
 <div class="actions ajuda-acoes">
 <a class="button-download" href="#consulta-nfse">Voltar à consulta</a>
-<a class="button-download" href="tutorial-mf-nota-certa.pdf?v=495774097c60" download="tutorial-mf-nota-certa.pdf">Baixar tutorial em PDF</a>
-<a class="button-download" href="mf-nota-certa-kit-whatsapp.zip?v=9d61832f8e52" download>Baixar kit WhatsApp (ZIP)</a>
+<a class="button-download" href="tutorial-mf-nota-certa.pdf?v=a168fb34bc1e" download="tutorial-mf-nota-certa.pdf">Baixar tutorial em PDF</a>
+<a class="button-download" href="mf-nota-certa-kit-whatsapp.zip?v=7466c1038b2d" download>Baixar kit WhatsApp (ZIP)</a>
 <a class="button-download" href="arte-quadrada-whatsapp.png?v=0905ba9efa2b" download>Baixar arte quadrada (conversas)</a>
 <a class="button-download" href="arte-vertical-status.png?v=89543cc4e371" download>Baixar arte vertical (Status)</a>
 <button type="button" class="theme-button" id="copiar-whatsapp">Copiar mensagem do WhatsApp</button>
@@ -785,7 +785,7 @@ https://mariomfcontabil.github.io/mf-nota-certa/#ajuda
 <img src="mf-ativo-1.webp" alt="MF Contábil e Sistemas">
 <div><p class="nota-product">MF Nota Certa</p><h1>Prévia de Nota Fiscal de Serviço</h1><p class="nota-warning">MODELO DE CONFERÊNCIA · SEM VALOR FISCAL</p><p>Competência <strong id="print-competencia"></strong></p></div>
 </header>
-<div class="nota-two">
+<section class="nota-section"><h2>Campos fiscais da NFS-e</h2><div class="nota-content"><dl id="print-classificacao"></dl></div></section><div class="nota-two">
 <section class="nota-section"><h2>Prestador de serviços</h2><div class="nota-content"><dl>
 <dt>Nome</dt><dd id="print-prestador"></dd><dt>CPF/CNPJ</dt><dd id="print-prestador-id"></dd>
 <dt>Município</dt><dd id="print-prestador-local"></dd><dt>Regime</dt><dd id="print-regime"></dd>
@@ -1688,6 +1688,7 @@ function updateQuickPreview() {
   $('completar-previa').hidden = outside;
   for (const id of ['edicao-rapida','retencoes-rapidas','calculo-rapido-aviso','classificacao-rapida']) $(id).hidden = outside;
   $('previa-rapida-aviso').textContent = outside ? 'Este cenário está fora da emissão de NFS-e de serviços.' : '';
+  $('quadro-rapido').hidden = outside;
   if (outside) return;
   const rtcKey = JSON.stringify([activity.value,service.value,entry.code,entry.nbs,$('regime').value,$('pdf-competencia').value]);
   if ($('classificacao-rapida').dataset.key !== rtcKey) {
@@ -1717,6 +1718,7 @@ function updateQuickPreview() {
   const month = $('pdf-competencia').value;
   field('Competência',month ? month.slice(5)+'/'+month.slice(0,4) : '');
   pending.hidden = !list.children.length;
+  renderModelFields($('campos-fiscais-rapidos'),entry);
 }
 service.addEventListener('change',updateQuickPreview);
 scopeField.addEventListener('change',updateQuickPreview);
@@ -3010,6 +3012,44 @@ function pdfReadPairs(target,source) {
   }
 }
 
+function renderModelFields(target,entry) {
+  target.replaceChildren();
+  const code = /^\d{6}$/.test(entry.code) ? entry.code : '';
+  const local = localService(entry);
+  const period = $('pdf-competencia').value;
+  const current = !period || period.startsWith('2026-');
+  const candidates = code && entry.nbs && !entry.review ?
+    rtcCorrelations[formatCode(code).slice(0,5)+'|'+entry.nbs] || [] : [];
+  const operation = current && !$('rtc-choice').hidden && rtcOptions.value !== '' ?
+    candidates[Number(rtcOptions.value)] : null;
+  function operationField(index) {
+    if (!current) return 'Conferir a tabela da competência informada.';
+    if (operation) return operation[index]+' · '+operation[index === 0 ? 2 : 3];
+    if (!candidates.length) return entry.nbs ? 'Sem correlação na tabela do sistema para este serviço e NBS.' : 'Identifique a NBS do serviço.';
+    const codes = [...new Set(candidates.map(row=>row[index]))].join(', ');
+    if (isSimples()) return codes+' · Referência da tabela de 2026 para o serviço. Conferir a aplicação ao regime.';
+    if (!$('rtc-choice').hidden) return codes+' · '+(new Set(candidates.map(row=>row[index])).size===1 ? 'Referência comum aos enquadramentos.':'Selecione o enquadramento da operação.');
+    return 'Confirme o regime tributário da operação.';
+  }
+  addField(target,'Indicador de operação (cIndOp)',operationField(0));
+  addField(target,'Item da lista de serviço do município',local ? local.join(' · ') : 'Conferir a lista de '+(issMunicipality(entry) || 'seu município')+'.');
+  addField(target,'Código do item da lista de serviço (LC 116)',code ? formatCode(code).slice(0,5) : 'Identifique o serviço.');
+  addField(target,'Código NBS do serviço',entry.nbs && !entry.review ? entry.nbs+' · '+entry.nbsName : 'Confirme o objeto do contrato.');
+  const amounts = [];
+  if (!$('withholding-panel').hidden && !$('withholding-calculator').hidden) {
+    for (const row of $('withholding-body').rows) {
+      const status = row.querySelector('select').value;
+      amounts.push(row.cells[0].firstChild.textContent+' — '+(status==='exempt' ? 'sem retenção' : row.cells[4].firstChild.textContent));
+    }
+  }
+  if (current && !$('rtc-amounts').hidden) {
+    for (const row of $('rtc-values').rows) amounts.push(row.cells[0].textContent+' — '+row.cells[2].textContent+' ('+row.cells[1].textContent+')');
+  }
+  addField(target,'Tributos',amounts.length ? amounts.join(' • ') : 'ISS, INSS, IRRF, CSLL, Cofins e PIS/Pasep: informe os dados da operação para apurar as retenções.');
+  addField(target,'Código de Serviço Nacional (cTribNac)',code ? code+' · '+formatCode(code) : 'Identifique o serviço.');
+  addField(target,'Class. trib. IBS/CBS (cClassTrib)',operationField(1));
+}
+
 function prepareInvoicePreview() {
   if (result.hidden) return false;
   const entry = selected();
@@ -3032,6 +3072,7 @@ function prepareInvoicePreview() {
   pdfText('print-local',$('local').value.trim());
   pdfText('print-contrato',$('contratacao').value);
   pdfReadPairs('print-servico','dados');
+  renderModelFields($('print-classificacao'),entry);
   pdfText('print-situacao',$('situacao').textContent);
 
   const gross = currencyNumber($('valor-servico').value);
@@ -3463,6 +3504,14 @@ form.addEventListener('focusout',e => {
   if (isQuickConsultation() && e.target.closest('#edicao-rapida')) updateQuickPreview();
 });
 form.addEventListener('reset',() => { quickTaxContext = ''; quickCalculation = ''; });
+</script>
+<script>
+const modelObserver = new MutationObserver(() => {
+  if (isQuickConsultation() && !$('previa-rapida').hidden && !$('quadro-rapido').hidden)
+    renderModelFields($('campos-fiscais-rapidos'),selected());
+});
+for (const id of ['withholding-body','rtc-fields','rtc-values'])
+  modelObserver.observe($(id),{childList:true,characterData:true,subtree:true});
 </script>
 </body>
 </html>

@@ -65,6 +65,10 @@ async function capture() {
     await el('#valor-servico').fill('1500');
     await el('#consulta-submit').click();
     await el('#resultado-titulo').waitFor();
+    const fiscalLabels = await el('#print-classificacao dt').allTextContents();
+    assert.equal(fiscalLabels.length,7);
+    assert.deepEqual(await el('#campos-fiscais-rapidos dt').allTextContents(),fiscalLabels);
+    assert.ok((await el('#print-classificacao dd').allTextContents()).every(value=>value.trim()));
     const paper = el('#nota-tela');
     assert.ok(await paper.isVisible());
     assert.ok((await paper.innerText()).includes('Limpeza geral de escritório conforme contrato.'));
