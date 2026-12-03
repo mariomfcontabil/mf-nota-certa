@@ -59,7 +59,7 @@ def footer(page):
     pdf.setFont('Helvetica-Bold',10);pdf.setFillColor(HexColor('#72500F'))
     pdf.drawString(m,27,'Abrir MF Nota Certa')
     pdf.linkURL(base,(m,23,m+110,39),relative=0,thickness=0)
-    pdf.setFillColor(muted);pdf.setFont('Helvetica',9);pdf.drawRightString(W-m,27,f'{page} / 5')
+    pdf.setFillColor(muted);pdf.setFont('Helvetica',9);pdf.drawRightString(W-m,27,f'{page} / 6')
     pdf.showPage()
 
 y=header('MF Nota Certa','Guia rápido de preenchimento da NFS-e')
@@ -115,9 +115,22 @@ for slug,title,description in [('instalacao', 'Outras instalações em obra', 'C
 y=para('Se nenhuma opção descrever o contrato, escolha <b>Outro objeto ou ainda preciso conferir</b>. A NBS fica pendente até você identificar o serviço.',y,11,15)
 assert y>=52,y
 footer(5)
+y=header('IBS e CBS','Do contrato aos códigos na prévia')
+y=para('<b>Exemplo: demolição de edifício ou estrutura</b>',y,16,20)-8
+y=para('Na Consulta simples, selecione o serviço. Neste exemplo de 2026, o imóvel é comum e a operação está enquadrada no regime específico de bens imóveis. Na seção <b>IBS e CBS</b>, selecione as respostas que o contrato comprova.',y)-9
+y=picture(Image.open(ASSETS / 'rtc-perguntas.jpg'),y)-17
+y=para('<b>Confira os dois campos na prévia</b>',y,15,19)-8
+y=para('A resposta <b>Imóvel comum</b> preenche o indicador de operação <b>020201</b>.',y)-6
+y=picture(Image.open(ASSETS / 'rtc-indicador.jpg'),y)-14
+y=para('O enquadramento no <b>regime específico de bens imóveis</b> preenche a classificação tributária <b>200046</b>. O PDF da nota usa os mesmos códigos.',y)-6
+y=picture(Image.open(ASSETS / 'rtc-classificacao.jpg'),y)-14
+y=para('Se o contrato ainda não esclarecer uma condição, escolha <b>Outra situação ou ainda preciso confirmar</b>. O campo correspondente fica <b>A confirmar</b>.',y,11,15)
+assert y>=52,y
+footer(6)
 pdf.save()
 verified=PdfReader(str(out))
-assert len(verified.pages)==5
+assert len(verified.pages)==6
+assert all(code in verified.pages[5].extract_text() for code in ("020201","200046"))
 assert "Tela principal" in verified.pages[0].extract_text()
 assert 'limpeza de escritório' in ' '.join(verified.pages[1].extract_text().split())
 assert all(text in ' '.join(verified.pages[2].extract_text().split()) for text in ('Simples Nacional','Altamira/PA','Santarém/PA','Consultar preenchimento'))

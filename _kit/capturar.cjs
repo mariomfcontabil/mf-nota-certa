@@ -176,6 +176,21 @@ async function capture() {
     });
     assert.ok(rtcChecks>0);
     console.log(rtcChecks+' combinações de contrato conferidas.');
+    await page.setViewportSize({width:680,height:950});
+    await el('#modo-simples').click();
+    await el('#atividade').selectOption('4311-8/01');
+    await el('#enquadramento').selectOption({label:'Demolição de edifício ou estrutura'});
+    await el('#rtc-place').selectOption({label:'Imóvel comum'});
+    await el('#rtc-treatment').selectOption('200046');
+    const model = '#campos-fiscais-rapidos';
+    assert.match(await el(model+' dd').first().innerText(),/^020201/);
+    assert.match(await el(model+' dd').last().innerText(),/^200046/);
+    await shot('rtc-perguntas','#rtc-place-box','#rtc-treatment-box');
+    await shot('rtc-indicador',model+' dt:first-child',model+' dd:nth-child(2)');
+    await shot('rtc-classificacao',model+' dt:nth-last-child(2)',model+' dd:last-child');
+    await el('#rtc-treatment').selectOption('unknown');
+    assert.match(await el(model+' dd').last().innerText(),/A confirmar/);
+    assert.match(await el(model+' dd').first().innerText(),/^020201/);
     for (const width of [320,390,768,1280]) {
       await page.setViewportSize({width,height:800});
       const help = await page.evaluate(() => {

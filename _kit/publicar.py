@@ -25,7 +25,7 @@ def version(data):
     return '?v=' + hashlib.sha256(data).hexdigest()[:12]
 
 
-CONTRATOS = tuple('contrato-' + slug + '.jpg' for slug in ('instalacao','vidracaria','reforma'))
+CONTRATOS = tuple('contrato-' + slug + '.jpg' for slug in ('instalacao','vidracaria','reforma')) + ('rtc-perguntas.jpg','rtc-indicador.jpg','rtc-classificacao.jpg')
 ARTES = ('arte-quadrada-whatsapp.png', 'arte-vertical-status.png')
 
 
