@@ -46,9 +46,14 @@ async function capture() {
     await el('#valor-servico').fill('1500');
     await el('#consulta-submit').click();
     await el('#resultado-titulo').waitFor();
+    const paper = el('#nota-tela');
+    assert.ok(await paper.isVisible());
+    assert.ok((await paper.innerText()).includes('Limpeza geral de escritório conforme contrato.'));
+    assert.ok((await paper.innerText()).includes('1.500,00'));
     await shot('tutorial-painel-4','#resultado-titulo','#checklist-wrap tbody tr:first-child');
     await el('#pdf-complementos summary').click();
     await el('#pdf-tomador').fill('Cliente Exemplo');
+    assert.equal(await paper.getByText('Cliente Exemplo',{exact:true}).count(),1);
     await shot('tutorial-painel-5','#pdf-complementos','#gerar-nota-pdf');
     await el('#modo-simples').click();
     await el('#busca-servico').fill('limpeza de escritório ');
